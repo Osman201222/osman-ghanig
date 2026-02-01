@@ -1,0 +1,16 @@
+# SSC Chorcha Style MCQ App
+
+✅ Chorcha-inspired UI  
+✅ MCQ Quiz  
+✅ Leaderboard (LocalStorage)  
+✅ Auto Certificate Generate  
+
+## How to Run
+1. সব ফাইল এক ফোল্ডারে রাখুন
+2. main.html ওপেন করুন (Chrome)
+3. Quiz দিন 🎯
+
+## Next Upgrade
+- Timer
+- PDF Certificate
+- Android App (WebView)

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>SSC Chorcha MCQ</title>
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>📘 SSC Chorcha Style MCQ</header>
+
+<div class="container">
+
+  <!-- Login -->
+  <div class="card" id="loginBox">
+    <h3>👤 Student Login</h3>
+    <input id="username" placeholder="আপনার নাম লিখুন">
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- Quiz -->
+  <div class="card" id="quizBox">
+    <h3 id="qText"></h3>
+    <div id="options"></div>
+  </div>
+
+  <!-- Result -->
+  <div class="card" id="resultBox">
+    <h2>🎯 Result</h2>
+    <p id="scoreText"></p>
+    <button onclick="showCertificate()">🏆 Certificate</button>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="card">
+    <h3>📊 Leaderboard</h3>
+    <ul id="leaderboard"></ul>
+  </div>
+
+  <!-- Certificate -->
+  <div class="card" id="certificate">
+    <div class="cert">
+      <img src="img.jpg" class="cert-img">
+      <h1>Certificate of Achievement</h1>
+      <h2 id="certName"></h2>
+      <p id="certScore"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let questions=[
+ {q:"পৃথিবীর কত ভাগ পানি?",o:["60%","70%","75%","85%"],a:1},
+ {q:"১ গ্রাম শর্করায় শক্তি?",o:["2","4","6","9"],a:1}
+];
+let i=0,score=0,user="";
+
+quizBox.style.display=resultBox.style.display=certificate.style.display="none";
+
+function startQuiz(){
+ user=username.value;
+ if(!user) return alert("নাম দিন");
+ loginBox.style.display="none";
+ quizBox.style.display="block";
+ loadQ();
+}
+
+function loadQ(){
+ qText.innerText=questions[i].q;
+ options.innerHTML="";
+ questions[i].o.forEach((op,idx)=>{
+  let d=document.createElement("div");
+  d.className="option";
+  d.innerText=op;
+  d.onclick=()=>{if(idx===questions[i].a)score++;next();}
+  options.appendChild(d);
+ });
+}
+
+function next(){
+ i++;
+ if(i<questions.length) loadQ();
+ else finish();
+}
+
+function finish(){
+ quizBox.style.display="none";
+ resultBox.style.display="block";
+ scoreText.innerText=`${user} পেয়েছেন ${score}/${questions.length}`;
+ saveBoard();
+}
+
+function saveBoard(){
+ let b=JSON.parse(localStorage.getItem("board")||"[]");
+ b.push({name:user,score});
+ localStorage.setItem("board",JSON.stringify(b));
+ renderBoard();
+}
+
+function renderBoard(){
+ leaderboard.innerHTML="";
+ let b=JSON.parse(localStorage.getItem("board")||"[]");
+ b.sort((a,b)=>b.score-a.score);
+ b.forEach(x=>{
+  let li=document.createElement("li");
+  li.innerText=`${x.name} - ${x.score}`;
+  leaderboard.appendChild(li);
+ });
+}
+renderBoard();
+
+function showCertificate(){
+ certificate.style.display="block";
+ certName.innerText=user;
+ certScore.innerText="Score: "+score;
+}
+</script>
+
+</body>
+</html>
